@@ -2,7 +2,7 @@
 """Render the Friday 4 December 2026 world-news front page.
 
 Dense newspaper front page, 1024x1024, drawn from
-stories-2026-12-04.json (52 verified stories, all first reported
+stories-2026-12-04.json (54 verified stories, all first reported
 Friday 4 December 2026). Deterministic: no randomness, no timestamps,
 no network. Output is entry.png next to this script.
 """
@@ -314,7 +314,190 @@ def draw_cyber(draw, x, y, w, h, label):
     draw.text((x + 4, y + 2), label, font=f, fill=INK)
 
 
+def draw_candles(draw, x, y, w, h, label):
+    gy = scene_bg(draw, x, y, w, h, (66, 68, 104), (44, 42, 54))
+    # dark city silhouette along the horizon
+    for bx, bw, bh in [(0.04, 0.16, 0.30), (0.24, 0.10, 0.42), (0.38, 0.14, 0.24),
+                       (0.66, 0.12, 0.36), (0.82, 0.14, 0.28)]:
+        draw.rectangle([x + w * bx, gy - h * bh, x + w * (bx + bw), gy],
+                       fill=(30, 30, 42))
+        draw.rectangle([x + w * (bx + 0.03), gy - h * bh - 4,
+                        x + w * (bx + 0.05), gy - h * bh], fill=(30, 30, 42))
+    # flag pole with the flag lowered to half-mast
+    px = x + w * 0.56
+    draw.line([(px, y + 3), (px, gy)], fill=(220, 220, 220), width=2)
+    draw.rectangle([px, y + h * 0.30, px + 22, y + h * 0.52], fill=(0, 87, 184))
+    draw.rectangle([px, y + h * 0.41, px + 22, y + h * 0.52], fill=(255, 215, 0))
+    # three candles with flames on the ground line
+    for cx in (0.14, 0.28, 0.44):
+        ccx = x + w * cx
+        draw.rectangle([ccx - 3, gy - 10, ccx + 3, gy - 2], fill=(240, 235, 220))
+        draw.ellipse([ccx - 2, gy - 16, ccx + 2, gy - 11], fill=(255, 190, 60))
+        draw.ellipse([ccx - 1, gy - 14, ccx + 1, gy - 12], fill=(255, 240, 180))
+    f = font(SANS_B, max(9, h // 6))
+    draw.text((x + w - 46, y + 4), label, font=f, fill=(255, 220, 120))
+
+
+def draw_train(draw, x, y, w, h, label):
+    gy = scene_bg(draw, x, y, w, h, (244, 214, 168), (176, 150, 118))
+    # rising sun and far mountains
+    draw.ellipse([x + w * 0.78, y + 2, x + w * 0.78 + 14, y + 16], fill=(255, 180, 80))
+    draw.polygon([(x, gy), (x + w * 0.22, y + h * 0.22), (x + w * 0.44, gy)],
+                 fill=(150, 130, 110))
+    draw.polygon([(x + w * 0.55, gy), (x + w * 0.78, y + h * 0.30),
+                  (x + w * 0.98, gy)], fill=(138, 118, 100))
+    # bridge deck the train crosses
+    by = gy - 8
+    draw.rectangle([x, by, x + w, by + 3], fill=(90, 70, 55))
+    for i in range(5):
+        bx = x + w * (0.06 + i * 0.20)
+        draw.rectangle([bx, by + 3, bx + 3, gy], fill=(90, 70, 55))
+    # green locomotive and two carriages with lit windows
+    ty = by - 16
+    draw.rectangle([x + w * 0.06, ty, x + w * 0.30, by], fill=(34, 110, 60))
+    draw.rectangle([x + w * 0.06, ty, x + w * 0.30, ty + 5], fill=(20, 80, 44))
+    draw.rectangle([x + w * 0.24, ty + 7, x + w * 0.29, ty + 12], fill=(255, 230, 140))
+    for cx in (0.34, 0.58):
+        draw.rectangle([x + w * cx, ty + 2, x + w * (cx + 0.20), by],
+                       fill=(52, 130, 76))
+        for wx in (0.03, 0.10):
+            draw.rectangle([x + w * (cx + wx), ty + 6, x + w * (cx + wx + 0.05),
+                            ty + 11], fill=(255, 230, 140))
+    for wx in (0.10, 0.24, 0.40, 0.62, 0.78):
+        wcx = x + w * wx
+        draw.ellipse([wcx - 3, by - 2, wcx + 3, by + 4], fill=INK)
+    f = font(SANS_B, max(9, h // 6))
+    draw.text((x + 4, y + 2), label, font=f, fill=INK)
+
+
+def draw_rail(draw, x, y, w, h, label):
+    gy = scene_bg(draw, x, y, w, h, (226, 232, 238), (190, 182, 164))
+    # station canopy and platform
+    draw.rectangle([x + 2, y + 4, x + w - 2, y + 10], fill=(120, 32, 32))
+    draw.line([(x + 4, y + 10), (x + 4, gy)], fill=INK, width=2)
+    draw.line([(x + w - 4, y + 10), (x + w - 4, gy)], fill=INK, width=2)
+    # stopped train, side view with doors and windows
+    ty = gy - 18
+    draw.rectangle([x + w * 0.06, ty, x + w * 0.60, gy - 2], fill=(31, 68, 120))
+    draw.rectangle([x + w * 0.06, ty, x + w * 0.60, ty + 4], fill=(220, 220, 220))
+    for wx in (0.10, 0.20, 0.30, 0.42, 0.52):
+        draw.rectangle([x + w * wx, ty + 7, x + w * (wx + 0.06), ty + 12],
+                       fill=(200, 225, 240))
+    draw.rectangle([x + w * 0.35, ty + 6, x + w * 0.39, gy - 2], fill=(220, 220, 220))
+    # picket signs held up on the platform
+    for sx, scol in [(0.70, (178, 32, 42)), (0.86, (31, 68, 120))]:
+        spx = x + w * sx
+        draw.line([(spx, gy - 22), (spx, gy - 2)], fill=INK, width=2)
+        draw.rectangle([spx - 9, gy - 30, spx + 9, gy - 20], fill=scol)
+        draw.line([(spx - 6, gy - 25), (spx + 6, gy - 25)], fill=(255, 255, 255), width=2)
+    f = font(SANS_B, max(9, h // 6))
+    draw.text((x + 4, y + 2), label, font=f, fill=INK)
+
+
+def draw_chess(draw, x, y, w, h, label):
+    gy = scene_bg(draw, x, y, w, h, (232, 226, 208), (196, 182, 150))
+    # board: 4x4 chequered square on the left, clock on the right
+    bs = min(w * 0.52, gy - y - 6)
+    bx, by = x + 4, y + 3
+    sq = bs / 4.0
+    for r in range(4):
+        for c in range(4):
+            col = (240, 235, 220) if (r + c) % 2 == 0 else (60, 48, 38)
+            draw.rectangle([bx + c * sq, by + r * sq,
+                            bx + (c + 1) * sq, by + (r + 1) * sq], fill=col)
+    draw.rectangle([bx, by, bx + bs, by + bs], outline=INK, width=1)
+    # two kings standing on the board
+    for kx, ky, col in [(bx + 0.5 * sq, by + 1.5 * sq, (255, 255, 255)),
+                        (bx + 2.5 * sq, by + 2.5 * sq, (26, 26, 26))]:
+        draw.ellipse([kx - 4, ky - 4, kx + 4, ky + 4], fill=col, outline=INK, width=1)
+        draw.polygon([(kx - 4, ky - 4), (kx, ky - 9), (kx + 4, ky - 4)], fill=col,
+                     outline=INK)
+    # match clock with two faces
+    cx0 = x + w * 0.62
+    draw.rectangle([cx0, y + h * 0.22, x + w * 0.96, y + h * 0.62], fill=(40, 40, 40))
+    for fx in (0.68, 0.84):
+        fcx = x + w * fx
+        draw.ellipse([fcx - 7, y + h * 0.28, fcx + 7, y + h * 0.28 + 14],
+                     fill=(255, 255, 255))
+        draw.line([(fcx, y + h * 0.28 + 7), (fcx + 4, y + h * 0.28 + 3)],
+                  fill=INK, width=1)
+    f = font(SANS_B, max(9, h // 6))
+    draw.text((x + 4, y + 2), label, font=f, fill=INK)
+
+
+def draw_robotaxi(draw, x, y, w, h, label):
+    gy = scene_bg(draw, x, y, w, h, (224, 232, 240), (120, 122, 126))
+    # city blocks behind the street
+    for bx, bw, bh in [(0.02, 0.14, 0.42), (0.20, 0.12, 0.55), (0.70, 0.12, 0.48),
+                       (0.86, 0.12, 0.38)]:
+        draw.rectangle([x + w * bx, gy - h * bh - 14, x + w * (bx + bw), gy - 14],
+                       fill=(150, 160, 175))
+        for wy in range(2):
+            draw.rectangle([x + w * (bx + 0.03), gy - h * bh - 8 + wy * 8,
+                            x + w * (bx + 0.06), gy - h * bh - 2 + wy * 8],
+                           fill=(255, 220, 120))
+    # white robotaxi: body, glass, roof sensor pod, wheels
+    cy = gy - 16
+    draw.polygon([(x + w * 0.08, cy), (x + w * 0.16, cy - 8),
+                  (x + w * 0.42, cy - 8), (x + w * 0.52, cy)],
+                 fill=(210, 228, 240))
+    draw.rectangle([x + w * 0.06, cy, x + w * 0.56, cy + 8], fill=(245, 245, 245))
+    draw.rectangle([x + w * 0.24, cy - 12, x + w * 0.32, cy - 8], fill=(90, 90, 90))
+    draw.ellipse([x + w * 0.24, cy - 14, x + w * 0.32, cy - 10], fill=(178, 32, 42))
+    for wx in (0.16, 0.46):
+        draw.ellipse([x + w * wx - 4, cy + 6, x + w * wx + 4, cy + 14], fill=INK)
+    draw.ellipse([x + w * 0.16 - 1, cy + 9, x + w * 0.16 + 1, cy + 11],
+                 fill=(200, 200, 200))
+    # humanoid robot waiting at the kerb
+    rx = x + w * 0.70
+    draw.ellipse([rx - 5, gy - 30, rx + 5, gy - 20], fill=(220, 225, 230),
+                 outline=INK, width=1)
+    draw.ellipse([rx - 2, gy - 26, rx + 2, gy - 22], fill=(120, 200, 220))
+    draw.rectangle([rx - 6, gy - 19, rx + 6, gy - 6], fill=(200, 205, 210),
+                   outline=INK, width=1)
+    draw.line([(rx - 6, gy - 17), (rx - 11, gy - 10)], fill=INK, width=2)
+    draw.line([(rx + 6, gy - 17), (rx + 11, gy - 10)], fill=INK, width=2)
+    draw.line([(rx - 3, gy - 6), (rx - 3, gy)], fill=INK, width=2)
+    draw.line([(rx + 3, gy - 6), (rx + 3, gy)], fill=INK, width=2)
+    f = font(SANS_B, max(9, h // 6))
+    draw.text((x + 4, y + 2), label, font=f, fill=INK)
+
+
+def draw_neural(draw, x, y, w, h, label):
+    gy = scene_bg(draw, x, y, w, h, (214, 224, 238), (180, 190, 205))
+    # three columns of nodes wired together
+    cols = [(0.16, 3), (0.50, 4), (0.84, 3)]
+    pts = []
+    for cx, n in cols:
+        for i in range(n):
+            py = y + h * (0.18 + i * (0.64 / max(1, n - 1)))
+            pts.append((x + w * cx, py))
+    for (ax, ay) in pts:
+        for (bx, by) in pts:
+            if ax < bx and abs(ay - by) < h * 0.45:
+                draw.line([(ax, ay), (bx, by)], fill=(150, 170, 200), width=1)
+    for (px, py) in pts:
+        draw.ellipse([px - 3, py - 3, px + 3, py + 3], fill=RED,
+                     outline=(255, 255, 255), width=1)
+    # central chip carrying the parameter count
+    cx0, cy0 = x + w * 0.36, y + h * 0.30
+    cx1, cy1 = x + w * 0.64, y + h * 0.70
+    draw.rectangle([cx0, cy0, cx1, cy1], fill=(31, 68, 120), outline=GOLD, width=2)
+    f = font(SANS_B, 11)
+    t = "2.74T"
+    draw.text((x + w * 0.50 - draw.textlength(t, font=f) / 2, (cy0 + cy1) / 2 - 6),
+              t, font=f, fill=(255, 255, 255))
+    f = font(SANS_B, max(9, h // 6))
+    draw.text((x + 4, y + 2), label, font=f, fill=INK)
+
+
 SCENES = {
+    "candles": draw_candles,
+    "train": draw_train,
+    "rail": draw_rail,
+    "chess": draw_chess,
+    "robotaxi": draw_robotaxi,
+    "neural": draw_neural,
     "chart_bar": draw_chart_bar,
     "chart_line": draw_chart_line,
     "summit": draw_summit,
@@ -365,8 +548,9 @@ def render_masthead(draw, data, y):
     n_fields = len(counts)
     regions = sorted({s["region"] for s in
                       data["leads"] + data["pictures"] + data["briefs"]})
-    line = ("52 STORIES \u00b7 %d REGIONS \u00b7 %d FIELDS \u00b7 "
-            "EVERY ONE FIRST REPORTED THIS FRIDAY" % (len(regions), n_fields))
+    n_stories = len(data["leads"]) + len(data["pictures"]) + len(data["briefs"])
+    line = ("%d STORIES \u00b7 %d REGIONS \u00b7 %d FIELDS \u00b7 "
+            "EVERY ONE FIRST REPORTED THIS FRIDAY" % (n_stories, len(regions), n_fields))
     f_cnt = font(SANS_B, 13)
     draw.text(((W - draw.textlength(line, font=f_cnt)) / 2, y), line,
               font=f_cnt, fill=INK)
@@ -500,15 +684,29 @@ def render_map_numbers(draw, data, y):
     for pts in CONTINENTS.values():
         poly = [project(lon, lat) for lon, lat in pts]
         draw.polygon(poly, fill=(232, 222, 196), outline=(120, 112, 92))
-    # numbered pins for leads + pictures
+    # numbered pins for leads + pictures; nudge a pin aside with a
+    # leader line when it would land on top of an earlier pin
     f_pin = font(SANS_B, 9)
+    placed = []
     for story in data["leads"] + data["pictures"]:
         px, py = project(story["lon"], story["lat"])
+        ox, oy = 0, 0
+        for dx, dy in [(0, 0), (17, 0), (-17, 0), (0, 15), (0, -15),
+                       (17, 15), (-17, -15)]:
+            cx, cy = px + dx, py + dy
+            if all((cx - qx) ** 2 + (cy - qy) ** 2 >= 17 ** 2
+                   for qx, qy in placed):
+                ox, oy = dx, dy
+                break
+        cx, cy = px + ox, py + oy
+        placed.append((cx, cy))
+        if (ox, oy) != (0, 0):
+            draw.line([(px, py), (cx, cy)], fill=INK, width=1)
         r = 8
-        draw.ellipse([px - r, py - r, px + r, py + r], fill=RED, outline=(255, 255, 255), width=1)
+        draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=RED, outline=(255, 255, 255), width=1)
         label = str(story["num"])
         tw = draw.textlength(label, font=f_pin)
-        draw.text((px - tw / 2, py - 5), label, font=f_pin, fill=(255, 255, 255))
+        draw.text((cx - tw / 2, cy - 5), label, font=f_pin, fill=(255, 255, 255))
     # region counts on the right
     rx = MARGIN + map_w + 16
     rw = CW - map_w - 16
@@ -585,8 +783,8 @@ def render_datecheck(draw, data, y):
 def render_footer(draw, data, y):
     f_f = font(SANS, 10)
     sources = data["footer"]["sources"]
-    line = ("Sources: %s.  Badges: CONFIRMED = 2+ outlets, REPORTED = one outlet, "
-            "CLAIM = one side.  Original drawings." % sources)
+    line = ("Sources: %s.  Badges: CONFIRMED = 2+ outlets, REPORTED = one.  "
+            "Original drawings." % sources)
     draw.text((MARGIN, y), line, font=f_f, fill=GREY)
     note = data["footer"]["note"]
     f_n = font(SANS_B, 10)

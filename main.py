@@ -11,7 +11,7 @@ import os
 import shutil
 import sys
 
-EXPECTED_SHA256 = "9ad4695f4a90c4a3e5d362d7ebeb957f1b9c361e4f66e8455b76f9281a78fefd"
+EXPECTED_SHA256 = "ed19d2e7ad6504499e771573e03e3b51eb43137159da1a9c09471162d02127a2"
 
 
 def sha256_of(path):
